@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание</title>
+</head>
+<body>
+
+<h2>Моё расписание</h2>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Предмет</th>
+            <th>День</th>
+            <th>Начало</th>
+            <th>Конец</th>
+        </tr>
+    </thead>
+    <tbody id="schedule"></tbody>
+</table>
+
+<script>
+async function loadSchedule() {
+    const res = await fetch("/api/lessons/");
+    const lessons = await res.json();
+
+    const tbody = document.getElementById("schedule");
+    tbody.innerHTML = "";
+
+    lessons.forEach(x => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${x.subject}</td>
+                <td>${x.day}</td>
+                <td>${x.start_time}</td>
+                <td>${x.end_time}</td>
+            </tr>
+        `;
+    });
+}
+
+loadSchedule();
+</script>
+
+</body>
+</html>

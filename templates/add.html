@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить урок</title>
+</head>
+<body>
+
+<h2>Добавить предмет</h2>
+
+<form id="lessonForm">
+    <input name="subject" placeholder="Название предмета"><br><br>
+
+    <select name="day">
+        <option value="mon">Понедельник</option>
+        <option value="tue">Вторник</option>
+        <option value="wed">Среда</option>
+        <option value="thu">Четверг</option>
+        <option value="fri">Пятница</option>
+        <option value="sat">Суббота</option>
+        <option value="sun">Воскресенье</option>
+    </select><br><br>
+
+    <input type="time" name="start_time"><br><br>
+    <input type="time" name="end_time"><br><br>
+
+    <button type="submit">Добавить</button>
+</form>
+
+<script>
+document.getElementById("lessonForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = new FormData(e.target);
+
+    const data = {
+        subject: form.get("subject"),
+        day: form.get("day"),
+        start_time: form.get("start_time"),
+        end_time: form.get("end_time")
+    };
+
+    const res = await fetch("/api/lessons/", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+
+    if (res.ok) {
+        alert("Урок добавлен!");
+        e.target.reset();
+    } else {
+        alert("Ошибка");
+    }
+});
+</script>
+
+</body>
+</html>
